@@ -225,6 +225,17 @@ do
       end
     end,
   })
+
+  -- Fix issue with snippets causing the tab key to make the cursor
+  -- jump around.
+  -- https://github.com/NvChad/NvChad/issues/1223
+  vim.api.nvim_create_autocmd('InsertLeave', {
+    callback = function()
+      if require("luasnip").session.current_nodes[vim.api.nvim_get_current_buf()] and not require("luasnip").session.jump_active then
+        require("luasnip").unlink_current()
+      end
+    end
+  })
 end
 
 --- Because most plugins are hosted on GitHub, you can use the helper
